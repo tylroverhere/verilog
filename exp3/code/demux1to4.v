@@ -1,0 +1,23 @@
+module demux1to4(
+     input D,
+     input S1,
+     input S0,
+     output reg Y0,
+     output reg Y1,
+     output reg Y2,
+     output reg Y3
+);
+always @(*) begin
+// Default outputs
+  Y0 = 0;
+  Y1 = 0;
+  Y2 = 0;
+  Y3 = 0;
+  case ({S1,S0})
+      2'b00: Y0 = D;
+      2'b01: Y1 = D;
+      2'b10: Y2 = D;
+      2'b11: Y3 = D;
+  endcase
+end
+endmodule
